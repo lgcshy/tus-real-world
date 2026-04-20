@@ -1,0 +1,24 @@
+listen_addr: "127.0.0.1:8080"
+base_path: "/"
+data_dir: "./data"
+token_secret: "replace_with_long_random_secret"
+retention_hours: 24
+cleanup_interval: "10m"
+max_upload_size_mb: 2048
+upload_rate_limit_per_minute: 60
+
+storage:
+  type: "file"
+  file:
+    upload_dir: ""
+  s3:
+    endpoint: "http://127.0.0.1:19000"
+    region: "cn-west-1"
+    bucket: "oss"
+    access_key_id: "minio@minio"
+    secret_access_key: "minio@minio"
+    use_path_style: true
+    object_prefix: "uploads/"
+    metadata_prefix: "uploads-meta/"
+    temporary_dir: ""
+    part_size_mb: 8

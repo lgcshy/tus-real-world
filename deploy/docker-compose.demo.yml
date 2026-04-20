@@ -1,0 +1,35 @@
+services:
+  minio:
+    image: minio/minio:latest
+    container_name: tus-real-word-minio
+    ports:
+      - "19000:9000"
+      - "19001:9001"
+    environment:
+      MINIO_ROOT_USER: minio@minio
+      MINIO_ROOT_PASSWORD: minio@minio
+      MINIO_REGION: cn-west-1
+    command: server /data --console-address ":9001" --address ":9000"
+    volumes:
+      - ./minio/data:/data
+      - ./minio/config:/root/.minio
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+  mc:
+    image: minio/mc:latest
+    container_name: tus-real-word-mc
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      /usr/bin/mc alias set myminio http://minio:9000 minio@minio minio@minio;
+      /usr/bin/mc mb myminio/oss --ignore-existing;
+      /usr/bin/mc anonymous set download myminio/oss;
+      echo 'MinIO bucket initialized';
+      exit 0;
+      "
+    restart: "no"

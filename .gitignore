@@ -1,0 +1,7 @@
+/bin/
+/data/
+/demo-data/
+.tusc_*.json
+*.test
+coverage.out
+coverage.html
